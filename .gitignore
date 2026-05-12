@@ -1,0 +1,9 @@
+/vendor
+/.env
+/node_modules
+/composer.phar
+/composer-setup.php
+/storage/*.key
+/storage/logs/*.log
+/database/database.sqlite
+.phpunit.result.cache
