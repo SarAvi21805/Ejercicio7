@@ -104,6 +104,42 @@ docker compose run --rm app php artisan migrate:fresh --seed
 docker compose run --rm app php artisan kpop:demo-queries
 ```
 
+## Validacion manual del ejercicio
+
+Despues de ejecutar los seeders, puedes comprobar que los datos se cargaron correctamente con:
+
+```bash
+docker compose run --rm app php artisan db:show --counts
+```
+
+Debes ver conteos cercanos a estos:
+
+| Tabla | Registros esperados |
+| --- | ---: |
+| `agencies` | 10 |
+| `production_companies` | 12 |
+| `groups` | 50 |
+| `members` | 350 |
+| `group_member` | 350 |
+| `albums` | 750 |
+| `songs` | 9,000 |
+| `song_member` | 27,000 |
+| `awards` | 300 |
+| `group_award` | 300 |
+| `tours` | 150 |
+| `concerts` | 900 |
+| `concert_song` | 9,000 |
+
+El total del dominio supera los 37,000 registros, por lo que cumple el requisito de al menos 10,000 registros.
+
+Tambien puedes ejecutar:
+
+```bash
+docker compose run --rm app php artisan kpop:demo-queries
+```
+
+Ese comando imprime 5 consultas Eloquent con relaciones, filtros y ordenamiento. La consulta de canciones usa eager loading con `with(['album', 'group', 'members'])` y tiene un comentario en `routes/console.php` explicando que se usa para evitar el problema N+1.
+
 8. Levanta el servidor de Laravel:
 
 ```bash
@@ -160,7 +196,7 @@ New-Item -ItemType File -Force database/database.sqlite
 php artisan migrate:fresh --seed
 ```
 
-El `DatabaseSeeder` genera mas de 10,000 registros en total. La carga aproximada supera las 40,000 filas entre canciones, creditos, conciertos y setlists.
+El `DatabaseSeeder` genera mas de 10,000 registros en total. La carga aproximada supera las 37,000 filas entre canciones, creditos, conciertos y setlists.
 
 6. Ejecuta las consultas Eloquent del laboratorio:
 
